@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exclusiva Piscinas: prévia do perfil no Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0C1014;color:#F5F5F5;font-family:-apple-system,"Helvetica Neue",Manrope,sans-serif}
+a{color:#A8C7FA;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:935px;margin:0 auto;padding:40px 20px 0}
+.head{display:flex;gap:56px;align-items:flex-start}
+.av{width:150px;height:150px;border-radius:50%;background:#0B2530;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 1px #262A30}
+.av svg{width:56%;height:56%}
+.info{display:flex;flex-direction:column;gap:14px;min-width:0}
+.user{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.stats{display:flex;gap:20px;font-size:15px}
+.stats b{font-weight:700}
+.bio{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.42}
+.muted{color:#A8A8A8}
+.btns{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;max-width:680px;margin:28px auto 0}
+.btn{height:44px;border:0;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.follow{background:#0095F6;color:#fff}.follow:hover{background:#1877F2}
+.sec{background:#25292E;color:#F5F5F5}.sec:hover{background:#363A40}
+.hl{display:flex;gap:40px;overflow-x:auto;margin-top:36px;padding-bottom:4px;scrollbar-width:none}
+.hl>div{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.ring{width:86px;height:86px;border-radius:50%;padding:4px;box-shadow:inset 0 0 0 1px #363A40}
+.ring div{position:relative;width:100%;height:100%;border-radius:50%;background-size:cover;background-position:center;overflow:hidden}
+.ring div::after{content:attr(data-n);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(11,37,48,.5);font:italic 300 22px Fraunces,serif;color:#fff}
+.hl span{font-size:12px;font-weight:600}
+.tabs{max-width:1420px;margin:40px auto 0;display:flex;justify-content:center;gap:140px;border-bottom:1px solid #262A30}
+.tab{width:64px;height:52px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;border-bottom:2px solid transparent;opacity:.55}
+.tab.on{border-color:#F5F5F5;opacity:1}
+.grid{max-width:1420px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.tile{position:relative;aspect-ratio:3/4;border:0;padding:0;cursor:pointer;overflow:hidden;text-align:left;background-size:cover;background-position:center}
+.tile .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,34,0) 38%,rgba(7,26,34,.85) 100%)}
+.tile .tx{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;gap:10px}
+.k{font:800 10px Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+.t{font:300 28px/1.04 Fraunces,serif;letter-spacing:-.02em}
+.t em{font-style:italic}
+.brand{font:800 9px Manrope,sans-serif;letter-spacing:.32em;opacity:.7}
+.tile .hv{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .2s}.tile:hover .hv{opacity:1}
+.reel{position:relative;aspect-ratio:9/16;background-size:cover;background-position:center}
+.reel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,34,.05) 50%,rgba(7,26,34,.8) 100%)}
+.reel svg{position:absolute;top:12px;right:12px}
+.reel span{position:absolute;left:18px;right:18px;bottom:18px;font:300 24px/1.1 Fraunces,serif;color:#fff}
+.empty{padding:100px 20px;text-align:center}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:40px}
+.modal.on{display:flex}
+.close{position:absolute;top:12px;right:14px;width:44px;height:44px;border:0;background:none;cursor:pointer}
+.card{display:flex;width:1040px;max-width:100%;height:min(720px,88vh);background:#0C1014;border-radius:6px;overflow:hidden;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.art{position:relative;width:540px;flex-shrink:0;background-size:cover;background-position:center}
+.art .tx{position:absolute;inset:0;padding:48px;display:flex;flex-direction:column;gap:20px}
+.art .t{font-size:54px}.art .k{font-size:12px}.art .sub{font:500 17px/1.45 Manrope,sans-serif;opacity:.9}.art .brand{font-size:11px}
+.side{flex-grow:1;display:flex;flex-direction:column;min-width:0}
+.side .top{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #262A30;font-size:14px;font-weight:700}
+.side .mini{width:34px;height:34px;border-radius:50%;background:#0B2530;display:flex;align-items:center;justify-content:center}
+.side p{margin:0;padding:18px 16px;font-size:14px;line-height:1.5;flex-grow:1;overflow:auto}
+.side .act{display:flex;gap:18px;padding:14px 16px;border-top:1px solid #262A30}
+@media (max-width:760px){
+.wrap{padding:16px 16px 0}
+.head{gap:24px;align-items:center}
+.av{width:86px;height:86px}
+.user{font-size:19px}
+.stats{gap:14px;font-size:14px}
+.info{gap:8px}
+.bio{margin-top:4px}
+.head{flex-wrap:wrap}.bio{flex-basis:100%}
+.btns{margin-top:16px;padding:0 16px}
+.btn{height:36px;border-radius:8px}
+.hl{gap:16px;margin-top:22px;padding:0 16px}
+.ring{width:66px;height:66px;padding:3px}.ring div::after{font-size:17px}
+.tabs{gap:0;justify-content:space-around;margin-top:16px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile .tx{padding:8px;gap:3px}
+.k,.brand{display:none}
+.t{font-size:13px;line-height:1.08}
+.reel span{font-size:13px;left:8px;right:8px;bottom:8px}
+.modal{padding:0;align-items:stretch}
+.card{flex-direction:column;height:100%;border-radius:0;overflow:auto}
+.art{width:100%;aspect-ratio:3/4;flex-shrink:0}
+.art .tx{padding:28px}.art .t{font-size:34px}.art .sub{font-size:15px}
+.close{z-index:2;background:rgba(0,0,0,.4);border-radius:50%;top:10px;right:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head">
+<div class="av"><svg viewBox="0 0 100 100" role="img" aria-label="Logo Exclusiva Piscinas"><rect x="4" y="4" width="92" height="92" rx="24" fill="#FFFFFF"/><rect x="11" y="11" width="78" height="78" rx="17" fill="#22A6C4"/><path d="M22 43 q7 -6 14 0 t14 0 t14 0 t14 0" stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M22 61 q7 -6 14 0 t14 0 t14 0 t14 0" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div>
+<div class="info">
+<div class="user">exclusiva_piscinas <svg width="20" height="20" viewBox="0 0 24 24" fill="#F5F5F5" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></div>
+<div class="stats"><span><b>157</b> posts</span><span><b>788</b> seguidores</span><span><b>1.336</b> seguindo</span></div>
+</div>
+<div class="bio">
+<span style="font-weight:700">Exclusiva Piscinas</span>
+<span class="muted">Serviço de piscina e banheira</span>
+<span>Aquecimento, instalação e manutenção de piscinas</span>
+<span>Casas, coberturas e condomínios · Há 10 anos</span>
+<span>BC · Itapema · Porto Belo · Itajaí</span>
+<span>Piscina certa na primeira vez. Peça seu orçamento:</span>
+<a href="https://wa.me/5547999292921" target="_blank" rel="noopener" style="font-weight:600">wa.me/5547999292921</a>
+</div>
+</header>
+<div class="btns">
+<button class="btn follow" type="button">Seguir</button>
+<button class="btn sec" type="button">Enviar mensagem</button>
+<button class="btn sec" type="button" aria-label="Sugestões"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></button>
+</div>
+<div class="hl" id="hl"></div>
+</div>
+
+<nav class="tabs" aria-label="Abas do perfil">
+<button class="tab on" data-tab="posts" aria-label="Posts"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F5F5F5" aria-hidden="true"><rect x="3" y="3" width="5" height="5"/><rect x="9.5" y="3" width="5" height="5"/><rect x="16" y="3" width="5" height="5"/><rect x="3" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="16" y="9.5" width="5" height="5"/><rect x="3" y="16" width="5" height="5"/><rect x="9.5" y="16" width="5" height="5"/><rect x="16" y="16" width="5" height="5"/></svg></button>
+<button class="tab" data-tab="reels" aria-label="Reels"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9v6l5-3z"/></svg></button>
+<button class="tab" data-tab="tags" aria-label="Marcados"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4l2-2h4l2 2h4v15H4z"/><circle cx="12" cy="11" r="3"/><path d="M7 18c1-2 3-3 5-3s4 1 5 3"/></svg></button>
+</nav>
+<main id="view"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Post">
+<button class="close" id="close" aria-label="Fechar post"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<div class="card" id="card"></div>
+</div>
+
+<script>
+const S={photo:{bg:'#0E5C70',fg:'#fff',emc:'#9EDDEB',jc:'flex-end'},navy:{bg:'#0B2530',fg:'#fff',emc:'#9EDDEB',jc:'center'},cream:{bg:'#F3EEE6',fg:'#0B2530',emc:'#0F6F86',jc:'center'},aqua:{bg:'#22A6C4',fg:'#0B2530',emc:'#fff',jc:'center'}};
+const P=[
+['photo','01','Piscina pronta','o ano inteiro.','Aquecimento','Aquecimento dimensionado para o tamanho e o uso da sua piscina.','Piscina boa é piscina usada. Com o aquecimento certo, a sua fica pronta até no inverno. Chama no WhatsApp do perfil que a gente faz o cálculo.'],
+['navy','','Bomba de calor, solar ou gás?','Qual escolher.','Guia rápido','Cada um tem um custo e um uso ideal.','Bomba de calor: custo mensal baixo e uso o ano inteiro. Solar: quase zero de custo, depende do sol. Gás: rápido, ótimo para spas. Na dúvida, a gente calcula para você.'],
+['photo','09','Cobertura com piscina','aquecida.','Coberturas','Pouco espaço, muito uso. Equipamento no tamanho certo.','Piscina de cobertura tem desafios próprios: espaço, peso e acesso. A gente resolve a parte técnica para você só aproveitar.'],
+['cream','','3 erros ao comprar','equipamento.','Antes de comprar','Bomba fraca, aquecedor pequeno e instalação improvisada.','Comprar o mais barato na internet sem orientação costuma sair caro. Salva esse post e manda para quem está montando a piscina.'],
+['photo','07','Sua noite','na água quente.','Banheiras e spas','Jacuzzis e spas com aquecimento rápido.','Instalação, aquecimento e manutenção de jacuzzis e spas. Peça o seu orçamento pelo WhatsApp do perfil.'],
+['navy','','Piscina certa','na primeira vez.','Exclusiva Piscinas','Há 10 anos em Balneário Camboriú e região.','Calcular antes de vender. Esse é o jeito Exclusiva de cuidar da sua piscina.'],
+['photo','05','Antes de comprar,','calcule.','Instalação','Visita técnica com cálculo hidráulico e térmico.','Cada piscina tem volume, uso e estrutura diferentes. Por isso a gente mede e calcula antes de indicar qualquer equipamento.'],
+['aqua','','Síndico, a piscina','está em dia?','Condomínios','Plano de manutenção com rotina de visitas em contrato.','Área de lazer bem cuidada valoriza o prédio. Montamos um plano de manutenção sob medida para o seu condomínio.'],
+['photo','03','Água cristalina','o ano todo.','Manutenção','Tratamento da água e revisão dos equipamentos.','Manutenção avulsa ou mensal, com tratamento da água e revisão de bomba, filtro e aquecimento.'],
+['photo','06','Energia do sol','na sua piscina.','Aquecimento solar','Custo mensal quase zero.','Aquecimento solar é ótimo para verão e meia estação. Quer saber se a sua casa tem área de telhado suficiente? Chama a gente.'],
+['cream','','Do WhatsApp à piscina','funcionando.','Como funciona','Conversa, visita técnica, proposta e instalação.','Você manda fotos, a gente visita, calcula e entrega uma proposta por escrito. Simples assim.'],
+['photo','10','Lazer do prédio','sempre pronto.','Condomínios','Rotina de visitas e equipamentos revisados.','Condomínios em BC, Itapema, Porto Belo e Itajaí. Fale com a gente para receber uma proposta.'],
+['photo','02','Casa nova,','piscina pronta.','Projetos','A parte técnica resolvida antes da obra.','Está construindo? Envolva a gente no projeto da piscina e evite retrabalho na casa de máquinas.'],
+['aqua','','Troca de areia','do filtro.','Manutenção','Essencial para a qualidade da água.','A areia do filtro perde eficiência com o tempo. Água turva e esverdeada são sinais de que está na hora de trocar.'],
+['photo','11','Seu orçamento','em um clique.','Orçamento','Chama no WhatsApp: (47) 99929-2921.','Conta o que você precisa e manda fotos da piscina. Um especialista responde e agenda a visita técnica.']
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bgOf=(k,img)=>k==='photo'?`background-image:url(../img/${img}.jpg);`:`background:${S[k].bg};`;
+document.getElementById('hl').innerHTML=[['01','Aquecimento'],['05','Obras'],['03','Manutenção'],['10','Condomínios'],['07','Spas'],['02','Orçamento']].map(([i,l],n)=>`<div><div class="ring"><div data-n="0${n+1}" style="background-image:url(../img/${i}.jpg)"></div></div><span>${l}</span></div>`).join('');
+const view=document.getElementById('view');
+function render(tab){
+ if(tab==='posts'){view.innerHTML='<div class="grid">'+P.map(([k,img,t,em,kick],i)=>`<button class="tile" data-i="${i}" aria-label="Abrir post: ${esc(t+' '+em)}" style="${bgOf(k,img)}color:${S[k].fg}">${k==='photo'?'<span class="sh"></span>':''}<span class="tx" style="justify-content:${S[k].jc}"><span class="k">${kick}</span><span class="t">${t} <em style="color:${S[k].emc}">${em}</em></span><span class="brand">EXCLUSIVA PISCINAS</span></span><span class="hv"></span></button>`).join('')+'</div>';}
+ else if(tab==='reels'){view.innerHTML='<div class="grid">'+[['01','Cobertura aquecida no inverno'],['05','Por dentro de uma instalação'],['03','Manutenção em 30 segundos'],['07','Jacuzzi pronta à noite'],['06','Solar vale a pena?'],['10','Rotina no condomínio']].map(([i,t])=>`<div class="reel" style="background-image:url(../img/${i}.jpg)"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><span>${t}</span></div>`).join('')+'</div>';}
+ else{view.innerHTML='<div class="empty"><div style="font-size:28px;font-weight:800;margin-bottom:10px">Fotos de clientes</div><div class="muted" style="font-size:14px">Quando um cliente marcar a Exclusiva, as fotos aparecem aqui.</div></div>';}
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.tab);});
+render('posts');
+const modal=document.getElementById('modal'),card=document.getElementById('card');
+view.addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;const [k,img,t,em,kick,sub,cap]=P[+b.dataset.i];
+ card.innerHTML=`<div class="art" style="${bgOf(k,img)}color:${S[k].fg}">${k==='photo'?'<span class="sh" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,34,.05) 35%,rgba(7,26,34,.85) 100%)"></span>':''}<div class="tx" style="justify-content:${S[k].jc}"><span class="k">${kick}</span><span class="t">${t} <em style="color:${S[k].emc}">${em}</em></span><span class="sub">${sub}</span><span class="brand">EXCLUSIVA PISCINAS</span></div></div><div class="side"><div class="top"><span class="mini"><svg width="20" height="20" viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="24" fill="#FFFFFF"/><rect x="11" y="11" width="78" height="78" rx="17" fill="#22A6C4"/></svg></span>exclusiva_piscinas</div><p><b>exclusiva_piscinas</b> ${cap}</p><div class="act"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/></svg></div></div>`;
+ modal.classList.add('on');document.body.style.overflow='hidden';});
+function closeM(){modal.classList.remove('on');document.body.style.overflow='';}
+document.getElementById('close').onclick=closeM;
+modal.addEventListener('click',e=>{if(e.target===modal)closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+</script>
+</body>
+</html>
